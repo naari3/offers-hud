@@ -2,8 +2,8 @@ import org.gradle.jvm.tasks.Jar
 
 plugins {
     id("dev.kikugie.stonecutter")
-    id("dev.architectury.loom") version "1.14.473" apply false
-    id("dev.architectury.loom-no-remap") version "1.14.473" apply false
+    id("dev.architectury.loom") version "1.17.495" apply false
+    id("dev.architectury.loom-no-remap") version "1.17.495" apply false
     id("maven-publish")
 }
 
@@ -90,11 +90,14 @@ val processResourcesVars: MutableMap<String, Any> = mutableMapOf(
 if (isFabric) {
     val mcDepVersion = property("minecraft_deps") as String
     processResourcesVars["mc_dep_version"] = mcDepVersion
+    val loaderMin = findProperty("loader_min_version") ?: "0.14.8"
+    processResourcesVars["loader_min_version"] = loaderMin
 
     tasks.named<ProcessResources>("processResources") {
         exclude("META-INF/mods.toml", "META-INF/neoforge.mods.toml")
         inputs.property("version", version)
         inputs.property("mc_dep_version", mcDepVersion)
+        inputs.property("loader_min_version", loaderMin)
         inputs.property("java_version", javaInt)
 
         filesMatching("fabric.mod.json") {
