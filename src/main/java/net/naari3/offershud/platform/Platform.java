@@ -15,7 +15,11 @@ public interface Platform {
     @FunctionalInterface
     interface HudRenderer {
         /*? if >= 26.1 {*/
+        //? if >=26.4 {
+        /*void extractRenderState(GuiGraphicsExtractor graphics);
+        *///?} else {
         void extractRenderState(GuiGraphicsExtractor graphics, net.minecraft.client.DeltaTracker deltaTracker);
+        //?}
         /*?} else if >= 1.21 {*/
         /*void render(GuiGraphics graphics, net.minecraft.client.DeltaTracker deltaTracker);
         *//*?} else {*/

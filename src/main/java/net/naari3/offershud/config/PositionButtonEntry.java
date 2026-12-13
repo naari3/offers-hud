@@ -82,12 +82,21 @@ public class PositionButtonEntry extends AbstractConfigListEntry<Object> {
     /*? if >= 26.1 {*/
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int index, int y, int x, int entryWidth,
+            //? if >=26.4 {
+            /*int entryHeight, boolean isHovered) {
+        super.extractRenderState(graphics, index, y, x, entryWidth, entryHeight, isHovered);
+        *///?} else {
             int entryHeight, int mouseX, int mouseY, boolean isHovered, float delta) {
         super.extractRenderState(graphics, index, y, x, entryWidth, entryHeight, mouseX, mouseY, isHovered, delta);
+        //?}
         button.setX(x);
         button.setY(y);
         button.setWidth(Math.min(entryWidth, 200));
+        //? if >=26.4 {
+        /*button.extractRenderState(graphics);
+        *///?} else {
         button.extractRenderState(graphics, mouseX, mouseY, delta);
+        //?}
     }
     /*?} else {*/
     /*@Override

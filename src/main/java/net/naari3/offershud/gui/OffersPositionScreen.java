@@ -202,10 +202,18 @@ public class OffersPositionScreen extends Screen {
 
     /*? if >= 26.1 {*/
     @Override
+    //? if >=26.4 {
+    /*public void extractRenderState(GuiGraphicsExtractor context) {
+    *///?} else {
     public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float partialTick) {
+    //?}
         ensurePreviewOffers();
         context.fill(0, 0, context.guiWidth(), context.guiHeight(), 0x88000000);
+        //? if >=26.4 {
+        /*super.extractRenderState(context);
+        *///?} else {
         super.extractRenderState(context, mouseX, mouseY, partialTick);
+        //?}
         context.centeredText(this.font, this.title.getString(), this.width / 2, 10, 0xFFFFFFFF);
         context.centeredText(this.font, Component.translatable("offershud.screen.position.hint").getString(),
                 this.width / 2, 22, 0xFFAAAAAA);

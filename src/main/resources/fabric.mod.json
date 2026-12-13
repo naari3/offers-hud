@@ -18,7 +18,7 @@
   },
   "mixins": ["offershud.mixins.json"],
   "depends": {
-    "fabricloader": ">=0.14.8",
+    "fabricloader": ">=${loader_min_version}",
     "fabric-api": "*",
     "cloth-config": "*",
     "modmenu": "*",

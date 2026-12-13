@@ -47,7 +47,11 @@ import net.naari3.offershud.config.ModConfig;
 import net.naari3.offershud.platform.Platform;
 
 /*? if >= 1.21.6 {*/
+//? if >=26.4 {
+/*import net.minecraft.client.gui.GuiPipeline;
+*///?} else {
 import net.minecraft.client.renderer.RenderPipelines;
+//?}
 /*?}*/
 
 /*? if >= 26.1 {*/
@@ -71,7 +75,11 @@ public class OffersHUDRenderer implements Platform.HudRenderer {
 
     /*? if >= 26.1 {*/
     @Override
+    //? if >=26.4 {
+    /*public void extractRenderState(GuiGraphicsExtractor context) {
+    *///?} else {
     public void extractRenderState(GuiGraphicsExtractor context, DeltaTracker tickCounter) {
+    //?}
     /*?} else if >=1.21 {*/
     /*//? if fabric {
     @Override
@@ -365,7 +373,11 @@ public class OffersHUDRenderer implements Platform.HudRenderer {
         if (tradeOffer.isOutOfStock()) {
             //? if >=1.21.6 {
             context.blit(
+                    //? if >=26.4 {
+                    /*GuiPipeline.TEXTURED, TEXTURE,
+                    *///?} else {
                     RenderPipelines.GUI_TEXTURED, TEXTURE,
+                    //?}
                     x + 5 + 35 + 20, y + 3,
                     25.0F, 171.0F,
                     10, 9,
@@ -383,7 +395,11 @@ public class OffersHUDRenderer implements Platform.HudRenderer {
         } else {
             //? if >=1.21.6 {
             context.blit(
+                    //? if >=26.4 {
+                    /*GuiPipeline.TEXTURED, TEXTURE,
+                    *///?} else {
                     RenderPipelines.GUI_TEXTURED, TEXTURE,
+                    //?}
                     x + 5 + 35 + 20, y + 3,
                     15.0F, 171.0F,
                     10, 9,
