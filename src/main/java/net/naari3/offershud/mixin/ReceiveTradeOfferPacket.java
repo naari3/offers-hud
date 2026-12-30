@@ -27,6 +27,11 @@ abstract class ReceiveTradeOfferPacket {
 
     @Inject(at = @At("HEAD"), method = "handleOpenScreen", cancellable = true)
     public void handleOpenScreen(ClientboundOpenScreenPacket packet, CallbackInfo ci) {
+        // While disabled we never request offers ourselves, so any merchant screen is one the player opened.
+        if (!OffersHUD.getConfig().enabled) {
+            return;
+        }
+
         var type = packet.getType();
 
         /*? if >= 1.21.5 {*/

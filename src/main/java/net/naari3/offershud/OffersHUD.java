@@ -64,8 +64,11 @@ public class OffersHUD implements ClientModInitializer {
         var platform = Platform.getInstance();
 
         platform.registerClientTickHandler(() -> {
-            if (!config.enabled)
+            if (!config.enabled) {
+                // Forget the last trader so that its offers are requested again once re-enabled.
+                MerchantInfo.getInfo().setLastId(null);
                 return;
+            }
             var mc = Minecraft.getInstance();
             if (mc == null)
                 return;
